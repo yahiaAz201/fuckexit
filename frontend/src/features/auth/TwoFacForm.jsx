@@ -43,8 +43,14 @@ function TwoFacForm({ data }) {
     const profile = data?.profile;
     try {
       setResendLoading(true);
-      const captcha = await showCaptcha(config.geetestV4.captchaId, { throwError: false });
-      if (!captcha) return;
+
+      let captcha = "";
+
+      if (!config.offline) {
+        captcha = await showCaptcha(config.geetestV4.captchaId, { throwError: false });
+        if (!captcha) return;
+      }
+
       const captchaToken = encrypt.captchaToken(captcha, config.sessionToken);
 
       const payload = {

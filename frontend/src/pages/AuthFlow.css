@@ -22,3 +22,12 @@
     align-items: flex-start;
   }
 }
+
+@media (max-width: 393px) {
+  .login-form {
+    width: 100%;
+    border-radius: 0px;
+    padding: 40px 20px;
+    height: 100vh;
+  }
+}
