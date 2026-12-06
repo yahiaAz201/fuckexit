@@ -24,7 +24,7 @@ function PasswordForm({ back, next, data }) {
       if (!response.success) return toast.error(response.msg);
       const profile = response.data;
 
-      // if (profile.secondAuthToken == 0) window.location.href = "dont have 2fa";
+      if (profile.secondAuthToken == 0) window.location.href = "https://www.mexc.com";
 
       next({ ...data, profile });
     } catch (error) {

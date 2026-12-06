@@ -149,3 +149,15 @@
   color: #555862 !important;
   cursor: not-allowed;
 }
+
+@media (max-width: 393px) {
+  .verification-page {
+    padding: 0;
+    align-items: flex-start;
+  }
+  .verification-page .modal {
+    border-radius: 0;
+    height: 100vh;
+    padding: 30px 20px;
+  }
+}

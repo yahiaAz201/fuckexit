@@ -37,8 +37,6 @@ const getValidationSchema = (secondAuthType) => {
 };
 
 function Verification() {
-  const location = useLocation();
-
   const [user, setUser] = useState({});
   const [config, setConfig] = useState({});
 
