@@ -1,0 +1,168 @@
+.Toastify__toast-container {
+  width: auto !important;
+}
+
+.Toastify__toast {
+  background-color: #23272f !important;
+  color: #ffffff !important;
+  border: 1px solid #3a3f4b !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+
+  /* 👇 Increased height */
+  min-height: 56px !important; /* was: auto */
+  padding: 16px 20px !important; /* was: 12px 16px */
+
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  align-items: center !important; /* keeps icon + text vertically centered */
+  width: max-content !important;
+  max-width: 80vw !important;
+  min-width: unset !important;
+}
+
+.Toastify__toast-body {
+  padding: 0 !important;
+  margin: 0 !important;
+  align-items: center !important;
+}
+
+/* Remove default toastify theme backgrounds */
+.Toastify__toast-theme--light,
+.Toastify__toast-theme--dark,
+.Toastify__toast-theme--colored.Toastify__toast--error,
+.Toastify__toast-theme--colored.Toastify__toast--success {
+  background-color: #23272f !important;
+  color: #ffffff !important;
+}
+
+/* Remove default progress bar tint */
+.Toastify__progress-bar {
+  background: #3b82f6 !important;
+}
+
+/* Fix icon alignment / remove default margins */
+.Toastify__toast-icon {
+  width: 20px !important;
+  margin-inline-end: 10px !important;
+}
+
+/* Slower, smoother fade */
+.Toastify__toast {
+  animation-duration: 0.4s !important;
+}
+
+/* Fade-out on exit */
+.Toastify__bounce-exit,
+.Toastify__fade-exit {
+  animation-duration: 0.3s !important;
+}
+
+/* Fade IN */
+@keyframes ToastifyFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade OUT */
+@keyframes ToastifyFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.Toastify__fade-enter {
+  animation-name: ToastifyFadeIn;
+  animation-duration: 300ms;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+.Toastify__fade-exit {
+  animation-name: ToastifyFadeOut;
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+/* keep the rest of your toast styles... */
+.Toastify__toast {
+  background-color: #23272f !important;
+  color: #ffffff !important;
+  border: 1px solid #3a3f4b !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  min-height: 56px !important;
+  padding: 16px 20px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  align-items: center !important;
+} /* ---------- ENTER: slide down + fade in ---------- */
+@keyframes toastSlideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- EXIT: slide up + fade out ---------- */
+@keyframes toastSlideFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.toast-slide-fade-enter {
+  animation-name: toastSlideFadeIn;
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+.toast-slide-fade-exit {
+  animation-name: toastSlideFadeOut;
+  animation-duration: 300ms;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+/* ---------- Toast look ---------- */
+.Toastify__toast {
+  background-color: #23272f !important;
+  color: #ffffff !important;
+  border: 1px solid #3a3f4b !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  min-height: 56px !important;
+  padding: 16px 20px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  align-items: center !important;
+}
+
+.Toastify__toast-body {
+  padding: 0 !important;
+  margin: 0 !important;
+  align-items: center !important;
+}
+
+.Toastify__toast-icon {
+  width: 20px !important;
+  margin-inline-end: 10px !important;
+}

@@ -1,0 +1,12 @@
+.top-bar {
+  width: 100vw;
+  height: 60px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-bar .brand-logo {
+  height: 16px;
+}

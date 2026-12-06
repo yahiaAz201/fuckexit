@@ -1,0 +1,66 @@
+.text-input {
+  position: relative;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.text-input > .ant-input,
+.text-input > .ant-input-affix-wrapper {
+  height: 54px;
+  padding: 19px 14px 7px;
+  background: #f5f6f9;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  font-size: 20px;
+  box-shadow: none;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+/* Reset inner input inside Input.Password so height/padding don't double up */
+.text-input .ant-input-affix-wrapper > .ant-input {
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.text-input .ant-input-affix-wrapper .ant-input-suffix {
+  display: flex;
+  align-items: center;
+}
+
+.text-input label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 18px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 2;
+  font-weight: 500;
+}
+
+.text-input.floating label {
+  top: 8px;
+  transform: none;
+  font-size: 13px;
+  color: #c0c4cd;
+  font-weight: 400;
+}
+
+.text-input.focused > .ant-input,
+.text-input.focused > .ant-input-affix-wrapper,
+.text-input .ant-input-affix-wrapper-focused {
+  border-color: #999;
+  box-shadow: none;
+}
+
+.text-input.focused label {
+  color: #666;
+}

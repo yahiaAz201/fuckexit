@@ -1,0 +1,151 @@
+/* ---------- Page Layout ---------- */
+.verification-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.modal {
+  max-width: 500px;
+  width: 500px;
+  padding: 32px;
+  background-color: #181a20;
+  border-radius: 16px;
+}
+
+.modal .title {
+  color: #fff;
+  text-align: center;
+}
+
+.modal .desc {
+  color: rgb(132, 142, 156);
+  text-align: center;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+/* ---------- Form Layout ---------- */
+.modal .form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ---------- Label on top of input ---------- */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-label {
+  color: #efefef;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- Submit Button ---------- */
+.submit-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 26px;
+  background: #3978e8;
+  border: none;
+  border-radius: 30px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #2865d0;
+}
+
+.submit-btn:disabled {
+  background: #252831;
+  color: #555862;
+  cursor: not-allowed;
+}
+
+/* ---------- Resend Button ---------- */
+.resend-button {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* ---------- Alternative verify-button style (kept for reference) ---------- */
+.verify-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 15px;
+  background-color: #3572d4;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.verify-button:hover {
+  background-color: #2768d0 !important;
+}
+
+.verify-button:active {
+  background-color: #638dd1;
+}
+
+.verify-button:disabled {
+  opacity: 0.7;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Target the AntD Button explicitly to prevent AntD's default hover */
+.submit-btn.ant-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 26px;
+  background: #3978e8 !important;
+  border: none !important;
+  border-radius: 30px !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+
+/* 👇 Hover state - A bit darker dark blue */
+.submit-btn.ant-btn:hover:not(:disabled),
+.submit-btn.ant-btn:focus:not(:disabled) {
+  background: #2c5cb8 !important; /* Darker blue */
+  color: #fff !important;
+}
+
+/* Active state (when clicked) - Even darker */
+.submit-btn.ant-btn:active:not(:disabled) {
+  background: #1f408a !important;
+  color: #fff !important;
+}
+
+/* Disabled state */
+.submit-btn.ant-btn:disabled,
+.submit-btn.ant-btn.ant-btn-disabled {
+  background: #252831 !important;
+  color: #555862 !important;
+  cursor: not-allowed;
+}
