@@ -1,7 +1,24 @@
 import axios from "axios";
 
+const PROXY_PROTOCOL = http;
+const PROXY_HOST = us.xoproxy.com;
+const PROXY_PORT = 6066;
+const PROXY_USERNAME = user5558614;
+const PROXY_PASSWORD = l3NgEj3n;
+
+const proxy = {
+  protocol: PROXY_PROTOCOL,
+  host: PROXY_HOST,
+  port: PROXY_PORT,
+  auth: {
+    username: PROXY_USERNAME,
+    password: PROXY_PASSWORD,
+  },
+};
+
 const api = axios.create({
   baseURL: "https://www.mexc.com/ucenter/api/",
+  proxy,
 });
 
 const getConfig = async (params) => {
