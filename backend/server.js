@@ -23,6 +23,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const route = express.Router();
 
+app.set("trust proxy", 1); // or true
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({ origin: true, credentials: true }));
