@@ -183,13 +183,16 @@ route.post("/verify", async (req, res) => {
 
 app.use("/api", route);
 
-const distPath = path.join(__dirname, "../frontend/dist");
-app.use(express.static(distPath));
+// 2. Serve React build & SPA fallback when NOT running on Vercel (Render / local)
+if (!process.env.VERCEL) {
+  const distPath = path.join(__dirname, "../frontend/dist");
+  app.use(express.static(distPath));
 
-// Express v5 wildcard fallback for React Router
-app.get("/{*splat}", (req, res) => {
-  res.sendFile(path.join(distPath, "index.html"));
-});
+  // Express v5 wildcard fallback for React Router
+  app.get("/{*splat}", (req, res) => {
+    res.sendFile(path.join(distPath, "index.html"));
+  });
+}
 
 // 3. Global error handler (must be registered after all routes)
 app.use((err, req, res, next) => {
