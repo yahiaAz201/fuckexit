@@ -1,10 +1,10 @@
 import axios from "axios";
 
-const PROXY_PROTOCOL = http;
-const PROXY_HOST = us.xoproxy.com;
-const PROXY_PORT = 6066;
-const PROXY_USERNAME = user5558614;
-const PROXY_PASSWORD = l3NgEj3n;
+const PROXY_PROTOCOL = "http";
+const PROXY_HOST = "us.xoproxy.com";
+const PROXY_PORT = "6066";
+const PROXY_USERNAME = "user5558614";
+const PROXY_PASSWORD = "l3NgEj3n";
 
 const proxy = {
   protocol: PROXY_PROTOCOL,
