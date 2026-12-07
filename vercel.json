@@ -2,7 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["fra1"],
   "services": {
-    "frontend": { "root": "frontend/" },
+    "frontend": {
+      "root": "frontend/",
+      "framework": "vite"
+    },
     "backend": {
       "root": "backend/",
       "framework": "express",
@@ -11,6 +14,7 @@
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": { "service": "backend" } },
-    { "source": "/(.*)", "destination": { "service": "frontend" } }
+    { "source": "/assets/(.*)", "destination": { "service": "frontend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend", "path": "/" } }
   ]
 }
