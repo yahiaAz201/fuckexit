@@ -183,23 +183,29 @@ route.post("/verify", async (req, res) => {
 
 app.use("/api", route);
 
-app.use(express.static(path.join(__dirname, "../frontend/dist")));
-
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(err.status || 500).json({ error: err.message || "Internal Server Error" });
-});
-
+// 2. Serve React build & SPA fallback when NOT running on Vercel (Render / local)
 if (!process.env.VERCEL) {
-  app.use(express.static(path.join(__dirname, "../frontend/dist")));
+  const distPath = path.join(__dirname, "../frontend/dist");
+  app.use(express.static(distPath));
+
+  // Express v5 wildcard fallback for React Router
   app.get("/{*splat}", (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
+    res.sendFile(path.join(distPath, "index.html"));
   });
 }
 
+// 3. Global error handler (must be registered after all routes)
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({
+    error: err.message || "Internal Server Error",
+  });
+});
+
+// 4. Start HTTP server when NOT running as a Vercel serverless function
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
-    console.log(`Proxy listening on http://localhost:${PORT}`);
+    console.log(`Server listening on http://localhost:${PORT}`);
   });
 }
 
