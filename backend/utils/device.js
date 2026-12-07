@@ -7,7 +7,7 @@ const countryCodeToEmoji = (countryCode) => {
 const getIpDetails = async (ip) => {
   const country = { ip, name: "", code: "", emoji: "" };
   try {
-    const response = await axios.get(`http://ip-api.com/json/`); // ${ip == "::1" ? "" : ip}
+    const response = await axios.get(`http://ip-api.com/json/${ip == "::1" ? "" : ip}`);
     const ipDetails = response.data;
 
     const country = {};
